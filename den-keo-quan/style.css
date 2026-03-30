@@ -1,0 +1,97 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    perspective: 1200px;
+}
+
+.stage {
+    width: 250px;
+    height: 350px;
+    position: relative;
+    margin-top: -50px;
+}
+
+.lantern {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.face {
+    position: absolute;
+    width: 250px;
+    height: 350px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 165, 0, 0.6);
+    box-shadow: 0 0 20px rgba(255, 165, 0, 0.3), inset 0 0 15px rgba(255, 165, 0, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backface-visibility: hidden;
+    /* Translate Z = Width / (2 * tan(30deg)) = 250 / 1.154 = 216.5px. Use ~230px for nice gap */
+}
+
+.face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+/* Hover effect on slightly zoom the image inside without stopping the animation. But instruction says "đưa chuột vào 1 hình thì đèn dừng lại" handled in JS. */
+.face:hover img {
+    transform: scale(1.05);
+}
+
+.f1 { transform: rotateY(0deg) translateZ(230px); }
+.f2 { transform: rotateY(60deg) translateZ(230px); }
+.f3 { transform: rotateY(120deg) translateZ(230px); }
+.f4 { transform: rotateY(180deg) translateZ(230px); }
+.f5 { transform: rotateY(240deg) translateZ(230px); }
+.f6 { transform: rotateY(300deg) translateZ(230px); }
+
+/* Title styling */
+.title {
+    position: absolute;
+    top: 50px;
+    color: #fff;
+    text-align: center;
+    width: 100%;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    text-shadow: 0 0 10px rgba(255, 165, 0, 0.8), 0 0 20px rgba(255, 165, 0, 0.5);
+}
+
+.back-link {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.3);
+    transition: all 0.3s;
+}
+
+.back-link:hover {
+    background: rgba(255, 165, 0, 0.4);
+    border-color: #ffa500;
+}
